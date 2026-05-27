@@ -1,0 +1,25 @@
+[package]
+name = "office-inspector"
+version = "0.1.0"
+edition = "2024"
+description = "Fast Office (docx/pptx/xlsx) inspector. Classifies documents as TextBased, Scanned, ImageBased, or Mixed and lists which units need OCR."
+license = "MIT"
+
+[features]
+default = []
+# Enables high-fidelity Markdown extraction via the `undoc` crate. Adds
+# `extract_markdown_rich` / `extract_markdown_rich_mem` to the public API.
+# Inspection and the lean built-in extractor work without this feature.
+rich-extract = ["dep:undoc"]
+
+[dependencies]
+log = "0.4"
+memchr = "2"
+quick-xml = "0.40"
+thiserror = "2"
+unicode-normalization = "0.1.25"
+zip = { version = "8", default-features = false, features = ["deflate"] }
+undoc = { version = "0.3", optional = true }
+
+[dev-dependencies]
+zip = { version = "8", default-features = false, features = ["deflate"] }
